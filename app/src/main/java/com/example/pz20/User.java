@@ -4,10 +4,12 @@ public class User {
 
     private String name;
     private String state;
+    private int age;
 
-    public User(String name, String state) {
+    public User(String name, String state, int age) {
         this.name = name;
         this.state = state;
+        this.age = age;
     }
 
     public String getName() {
@@ -24,5 +26,13 @@ public class User {
 
     public void setState(String state) {
         this.state = state;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
     }
 }
