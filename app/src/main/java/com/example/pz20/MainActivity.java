@@ -60,12 +60,12 @@ public class MainActivity extends Activity {
 
     private void addUsers() {
 
-        userList.add(new User("Александр", "В сети", 20));
-        userList.add(new User("Мария", "Не в сети", 19));
-        userList.add(new User("Дмитрий", "Отошёл", 22));
-        userList.add(new User("Екатерина", "В сети", 18));
-        userList.add(new User("Иван", "Не в сети", 21));
-        userList.add(new User("Анна", "В сети", 20));
+        userList.add(new User("Александр", "В сети", 20, 1));
+        userList.add(new User("Мария", "Не в сети", 19, 0));
+        userList.add(new User("Дмитрий", "Отошёл", 22, 2));
+        userList.add(new User("Екатерина", "В сети", 18, 1));
+        userList.add(new User("Иван", "Не в сети", 21, 0));
+        userList.add(new User("Анна", "В сети", 20, 1));
 
     }
 

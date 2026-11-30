@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.FrameLayout;
 import android.widget.TextView;
 
 import java.util.List;
@@ -53,10 +54,28 @@ public class UserListAdapter extends BaseAdapter {
         TextView stateTextView =
                 convertView.findViewById(R.id.StateTextView);
 
-        User user = getItem(position);
+        FrameLayout StateRound =
+                convertView.findViewById(R.id.StateRound);
 
-        nameTextView.setText(user.getName());
-        stateTextView.setText(user.getState());
+        User currentUser = getItem(position);
+
+        nameTextView.setText(currentUser.getName());
+        stateTextView.setText(currentUser.getState());
+
+        switch (currentUser.getStateSignal()) {
+
+            case 0:
+                StateRound.setBackgroundResource(R.drawable.back_offline);
+                break;
+
+            case 1:
+                StateRound.setBackgroundResource(R.drawable.back_online);
+                break;
+
+            case 2:
+                StateRound.setBackgroundResource(R.drawable.back_departed);
+                break;
+        }
 
         return convertView;
     }
