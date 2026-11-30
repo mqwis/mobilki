@@ -45,42 +45,40 @@ public class UserActivity extends Activity {
     private void setUserInfo() {
 
         NameTextView.setText(activeUser.getName());
+
         StateTextView.setText(activeUser.getState());
+
         AgeTextView.setText(String.valueOf(activeUser.getAge()));
 
     }
 
     public void Save(View view) {
 
-        String name = NameTextView.getText().toString().trim();
-        String state = StateTextView.getText().toString().trim();
-        String ageText = AgeTextView.getText().toString().trim();
+        String name = NameTextView.getText().toString();
+        String state = StateTextView.getText().toString();
+        String age = AgeTextView.getText().toString();
 
-        if (name.isEmpty() || state.isEmpty() || ageText.isEmpty()) {
+        if (name.trim().isEmpty() || state.trim().isEmpty()) {
             Toast.makeText(this, "Заполните все поля",
-                    Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        int age;
-
-        try {
-            age = Integer.parseInt(ageText);
-        } catch (NumberFormatException e) {
-            Toast.makeText(this, "Введите правильный возраст",
-                    Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        if (age <= 0 || age > 120) {
-            Toast.makeText(this, "Введите возраст от 1 до 120",
                     Toast.LENGTH_SHORT).show();
             return;
         }
 
         activeUser.setName(name);
         activeUser.setState(state);
-        activeUser.setAge(age);
+
+        try {
+
+            activeUser.setAge(Integer.parseInt(age));
+
+        } catch (NumberFormatException e) {
+
+            activeUser.setAge(activeUser.getAge());
+
+            Toast.makeText(this, "Возраст не изменён",
+                    Toast.LENGTH_SHORT).show();
+
+        }
 
         if (state.equalsIgnoreCase("В сети")) {
             activeUser.setStateSignal(1);
@@ -90,10 +88,10 @@ public class UserActivity extends Activity {
             activeUser.setStateSignal(0);
         }
 
-        Toast.makeText(this, "Данные сохранены",
-                Toast.LENGTH_SHORT).show();
+        MainActivity.UpdateListAndUserPanel(activeUser);
 
         finish();
+
     }
 
     public void Back(View view) {
