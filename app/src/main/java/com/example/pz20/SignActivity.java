@@ -21,6 +21,9 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.HashMap;
 import java.util.Map;
 
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
+
 public class SignActivity extends AppCompatActivity {
 
     private EditText LoginTextView;
@@ -85,8 +88,9 @@ public class SignActivity extends AppCompatActivity {
 
         String password = PasswordTextView.getText().toString();
 
-        if (Transform.isEmpty(login) || Transform.isEmpty(password)) {
-            vibrate();
+        // Проверяем пустые поля
+        if (EditTextNullWithAnimation(PasswordTextView) |
+                EditTextNullWithAnimation(LoginTextView)) {
 
             Toast.makeText(
                     this,
@@ -94,6 +98,7 @@ public class SignActivity extends AppCompatActivity {
                     Toast.LENGTH_SHORT
             ).show();
 
+            vibrate();
             return;
         }
 
@@ -144,94 +149,120 @@ public class SignActivity extends AppCompatActivity {
     // Выполняет регистрацию пользователя
     public void SignUp(View view) {
 
+        // Проверяем все поля и анимируем пустые
+        boolean empty =
+                EditTextNullWithAnimation(NewLoginTextView) |
+                        EditTextNullWithAnimation(NewPasswordTextView) |
+                        EditTextNullWithAnimation(NewAgeTextView) |
+                        EditTextNullWithAnimation(NewNameTextView) |
+                        EditTextNullWithAnimation(NewStateTextView);
+
+        if (empty) {
+            Toast.makeText(
+                    this,
+                    getString(R.string.NullParametersMessage),
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            vibrate();
+            return;
+        }
+
         String login = getNewLogin().trim();
         String password = getNewPassword();
         String name = getNewName().trim();
         String state = getNewState().trim();
         int age = getNewAge();
 
-        if (Transform.isEmpty(login) ||
-                Transform.isEmpty(password) ||
-                Transform.isEmpty(name) ||
-                Transform.isEmpty(state) ||
-                age <= 0) {
-
-            vibrate();
+        if (age <= 0) {
+            EditTextNullWithAnimation(NewAgeTextView);
 
             Toast.makeText(
                     this,
-                    "Заполните все поля правильно!",
+                    "Введите корректный возраст",
                     Toast.LENGTH_SHORT
             ).show();
 
             return;
         }
 
-        // Создаём уникальный ID профиля
-        DatabaseReference profileRef = database
-                .getReference(UserStaticInfo.USERS_PROFILE_INFO)
-                .push();
+        // Проверяем существование пользователя
+        DatabaseReference myRef = database
+                .getReference(UserStaticInfo.USERS_SIGN_IN_INFO)
+                .child(login);
 
-        String profileId = profileRef.getKey();
+        myRef.addListenerForSingleValueEvent(new ValueEventListener() {
 
-        if (profileId == null) {
-            Toast.makeText(
-                    this,
-                    "Не удалось создать профиль",
-                    Toast.LENGTH_SHORT
-            ).show();
-            return;
-        }
+            @Override
+            public void onDataChange(DataSnapshot dataSnapshot) {
 
-        // Данные профиля
-        Map<String, Object> profileData = new HashMap<>();
-        profileData.put("name", name);
-        profileData.put("age", age);
-        profileData.put("state", state);
+                // Если пользователь не существует
+                if (!dataSnapshot.child("password").exists()) {
 
-        // Данные авторизации
-        Map<String, Object> signInData = new HashMap<>();
-        signInData.put("password", password);
-        signInData.put("profileId", profileId);
+                    // Создаём ID профиля
+                    DatabaseReference profileRef = database
+                            .getReference(UserStaticInfo.USERS_PROFILE_INFO)
+                            .push();
 
-        // Сохраняем профиль в Firebase
-        profileRef.setValue(profileData)
-                .addOnSuccessListener(unused -> {
+                    String profileId = profileRef.getKey();
 
-                    // Сохраняем данные для входа
-                    database.getReference(
-                                    UserStaticInfo.USERS_SIGN_IN_INFO
-                            ).child(login).setValue(signInData)
-                            .addOnSuccessListener(unused2 -> {
+                    if (profileId == null) {
+                        Toast.makeText(
+                                SignActivity.this,
+                                "Ошибка создания профиля",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                        return;
+                    }
 
-                                Toast.makeText(
-                                        SignActivity.this,
-                                        "Регистрация успешна!",
-                                        Toast.LENGTH_SHORT
-                                ).show();
+                    // Сохраняем профиль
+                    Map<String, Object> profileData = new HashMap<>();
+                    profileData.put("name", name);
+                    profileData.put("age", age);
+                    profileData.put("state", state);
 
-                                // Переключаемся на вкладку входа
-                                LoginTextView.setText(login);
-                                tabHost.setCurrentTab(0);
+                    Map<String, Object> signInData = new HashMap<>();
+                    signInData.put("password", password);
+                    signInData.put("profileId", profileId);
 
-                            })
-                            .addOnFailureListener(error -> {
-                                Toast.makeText(
-                                        SignActivity.this,
-                                        "Ошибка сохранения авторизации",
-                                        Toast.LENGTH_SHORT
-                                ).show();
+                    profileRef.setValue(profileData)
+                            .addOnSuccessListener(unused -> {
+
+                                myRef.setValue(signInData)
+                                        .addOnSuccessListener(unused2 -> {
+
+                                            Toast.makeText(
+                                                    SignActivity.this,
+                                                    "Регистрация успешна!",
+                                                    Toast.LENGTH_SHORT
+                                            ).show();
+
+                                            goNext(profileId);
+                                        });
                             });
-                })
-                .addOnFailureListener(error -> {
+
+                } else {
+
+                    // Пользователь уже существует
                     Toast.makeText(
                             SignActivity.this,
-                            "Ошибка сохранения профиля",
+                            getString(R.string.UserExistMessage),
                             Toast.LENGTH_SHORT
                     ).show();
-                });
-    }
+                }
+            }
 
+            @Override
+            public void onCancelled(DatabaseError error) {
+
+                Toast.makeText(
+                        SignActivity.this,
+                        "Ошибка подключения к Firebase",
+                        Toast.LENGTH_SHORT
+                ).show();
+            }
+        });
+    }
     // Получает новый логин
     private String getNewLogin() {
         return NewLoginTextView.getText().toString();
@@ -302,5 +333,21 @@ public class SignActivity extends AppCompatActivity {
                 vibrator.vibrate(200);
             }
         }
+    }
+    // Проверяет пустое поле и запускает анимацию
+    private boolean EditTextNullWithAnimation(EditText editText) {
+
+        boolean isEmpty = editText.getText().toString().trim().isEmpty();
+
+        if (isEmpty) {
+            Animation animation = AnimationUtils.loadAnimation(
+                    this,
+                    R.anim.error_edit
+            );
+
+            editText.startAnimation(animation);
+        }
+
+        return isEmpty;
     }
 }
