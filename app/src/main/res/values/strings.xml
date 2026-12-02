@@ -9,5 +9,6 @@
     <string name="passwordHint">Пароль</string>
     <string name="goSignIn">Войти</string>
     <string name="NullParametersMessage">Не все поля заполнены!</string>
+    <string name="goSignUp">Зарегистрироваться</string>
 
 </resources>
