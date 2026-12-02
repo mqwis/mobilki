@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1092628518825",
+    "project_id": "pz20-b2134",
+    "storage_bucket": "pz20-b2134.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1092628518825:android:e8a451de1e9d56ad2516b8",
+        "android_client_info": {
+          "package_name": "com.example.pz20"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC6G1tALnZAyPwzV15NbLpb1rcNJo_52iY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

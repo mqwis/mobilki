@@ -34,15 +34,14 @@
                 android:id="@+id/NameTextView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#222222"
-                android:textSize="18sp" />
+                style="@style/NameText" />
 
             <TextView
                 android:id="@+id/StateTextView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#666666"
-                android:textSize="14sp" />
+                style="@style/StateText" />
+
 
         </LinearLayout>
 

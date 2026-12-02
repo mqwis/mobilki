@@ -66,27 +66,24 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
+
                     <TextView
                         android:id="@+id/NameTextView"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="24sp"
-                        android:textStyle="bold"
-                        android:textColor="#222222" />
+                        style="@style/NameText" />
 
                     <TextView
                         android:id="@+id/StateTextView"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:textSize="18sp" />
+                        style="@style/StateText" />
 
                     <TextView
                         android:id="@+id/AgeTextView"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:textSize="18sp" />
+                        style="@style/BaseContainer" />
 
                 </LinearLayout>
 

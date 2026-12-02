@@ -7,7 +7,7 @@
     <Button
         android:layout_width="50dp"
         android:layout_height="50dp"
-        android:layout_marginLeft="50dp"
+        android:layout_marginLeft="30dp"
         android:layout_marginTop="30dp"
         android:background="@drawable/ic_baseline_keyboard_backspace_24"
         android:onClick="Back"
@@ -17,23 +17,15 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginTop="100dp"
-        android:layout_marginBottom="50dp"
+        android:layout_marginBottom="20dp"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="15dp">
 
         <EditText
             android:id="@+id/NameTextView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/nameHint"
-            android:inputType="text"
-            android:maxLines="1" />
-
-        <EditText
-            android:id="@+id/StateTextView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/stateHint"
             android:inputType="text"
             android:maxLines="1" />
 
@@ -45,13 +37,33 @@
             android:inputType="number"
             android:maxLines="1" />
 
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_margin="15dp"
+            android:background="@drawable/back_smoke_round">
+
+            <EditText
+                android:id="@+id/StateTextView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="15dp"
+                android:background="@android:color/transparent"
+                android:gravity="top"
+                android:hint="@string/stateHint"
+                android:inputType="textMultiLine" />
+
+        </FrameLayout>
+
         <Button
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="30dp"
-            android:onClick="сохранить"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="15dp"
+            android:background="@drawable/back_round_smoke_top"
+            android:onClick="Save"
             android:text="@string/save"
-            android:background="@drawable/back_round_smoke_top"/>
+            />
 
     </LinearLayout>
 

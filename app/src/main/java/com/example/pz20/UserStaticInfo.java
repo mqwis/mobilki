@@ -7,6 +7,19 @@ public class UserStaticInfo {
 
     public static List<User> userList = new ArrayList<>();
 
+    public static final String USERS_SIGN_IN_INFO = "UsersSignInInfo";
+    public static final String USERS_PROFILE_INFO = "UsersProfileInfo";
+
+    public static final String PASSWORD = "password";
+    public static final String PROFILE_ID = "profileId";
+
+    public static final String NAME = "name";
+    public static final String AGE = "age";
+    public static final String STATE = "state";
+
+    public static String profileId;
+
+
     public UserStaticInfo() {
 
         if (userList.isEmpty()) {

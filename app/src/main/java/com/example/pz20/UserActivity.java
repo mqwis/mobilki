@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
-import android.widget.Toast;
 
 public class UserActivity extends Activity {
 
@@ -54,31 +53,18 @@ public class UserActivity extends Activity {
 
     public void Save(View view) {
 
-        String name = NameTextView.getText().toString();
-        String state = StateTextView.getText().toString();
+        // Изменяем параметры пользователя
+        activeUser.setName(NameTextView.getText().toString());
+
+        activeUser.setState(StateTextView.getText().toString());
+
         String age = AgeTextView.getText().toString();
 
-        if (name.trim().isEmpty() || state.trim().isEmpty()) {
-            Toast.makeText(this, "Заполните все поля",
-                    Toast.LENGTH_SHORT).show();
-            return;
-        }
+        activeUser.setAge(
+                Transform.parseIntOrDefault(age, activeUser.getAge())
+        );
 
-        activeUser.setName(name);
-        activeUser.setState(state);
-
-        try {
-
-            activeUser.setAge(Integer.parseInt(age));
-
-        } catch (NumberFormatException e) {
-
-            activeUser.setAge(activeUser.getAge());
-
-            Toast.makeText(this, "Возраст не изменён",
-                    Toast.LENGTH_SHORT).show();
-
-        }
+        String state = activeUser.getState();
 
         if (state.equalsIgnoreCase("В сети")) {
             activeUser.setStateSignal(1);
@@ -88,10 +74,11 @@ public class UserActivity extends Activity {
             activeUser.setStateSignal(0);
         }
 
+        // Обновляем список
         MainActivity.UpdateListAndUserPanel(activeUser);
 
+        // Закрываем активность
         finish();
-
     }
 
     public void Back(View view) {
