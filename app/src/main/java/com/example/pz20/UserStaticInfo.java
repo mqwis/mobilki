@@ -18,6 +18,8 @@ public class UserStaticInfo {
     public static final String STATE = "state";
 
     public static String profileId;
+    // Ключ для сохранения логина
+    public static final String LOGIN = "login";
 
 
     public UserStaticInfo() {

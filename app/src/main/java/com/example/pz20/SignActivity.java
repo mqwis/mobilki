@@ -24,6 +24,9 @@ import java.util.Map;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 
+import android.content.Context;
+import android.content.SharedPreferences;
+
 public class SignActivity extends AppCompatActivity {
 
     private EditText LoginTextView;
@@ -61,6 +64,8 @@ public class SignActivity extends AppCompatActivity {
         NewAgeTextView = findViewById(R.id.NewAgeTextView);
         NewNameTextView = findViewById(R.id.NewNameTextView);
         NewStateTextView = findViewById(R.id.NewStateTextView);
+        // Загружает сохранённые данные при запуске
+        CheckSignInInfo();
 
         // Инициализация вкладок
         tabHost = findViewById(R.id.tabHost);
@@ -295,6 +300,15 @@ public class SignActivity extends AppCompatActivity {
     private void goNext(String profileId) {
 
         UserStaticInfo.profileId = profileId;
+        // Сохраняем данные авторизации
+        Transform.SaveUser(
+                getSharedPreferences(
+                        Transform.APP_PREFERENCES,
+                        Context.MODE_PRIVATE
+                ),
+                LoginTextView.getText().toString(),
+                PasswordTextView.getText().toString()
+        );
 
         Intent intent = new Intent(
                 SignActivity.this,
@@ -349,5 +363,26 @@ public class SignActivity extends AppCompatActivity {
         }
 
         return isEmpty;
+    }
+    // Проверяет наличие сохранённых данных и заполняет поля
+    private void CheckSignInInfo() {
+
+        SharedPreferences sp = getSharedPreferences(
+                Transform.APP_PREFERENCES,
+                Context.MODE_PRIVATE
+        );
+
+        String login = sp.getString(
+                UserStaticInfo.LOGIN,
+                ""
+        );
+
+        String password = sp.getString(
+                UserStaticInfo.PASSWORD,
+                ""
+        );
+
+        LoginTextView.setText(login);
+        PasswordTextView.setText(password);
     }
 }
