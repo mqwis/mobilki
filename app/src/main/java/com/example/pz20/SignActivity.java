@@ -129,7 +129,7 @@ public class SignActivity extends AppCompatActivity {
                                     .getValue();
 
                             if (id != null) {
-                                goNext(id.toString());
+                                goNext(id.toString(),login,password);
                             } else {
                                 CantSignIn();
                             }
@@ -242,7 +242,7 @@ public class SignActivity extends AppCompatActivity {
                                                     Toast.LENGTH_SHORT
                                             ).show();
 
-                                            goNext(profileId);
+                                            goNext(profileId, login, password);
                                         });
                             });
 
@@ -296,26 +296,30 @@ public class SignActivity extends AppCompatActivity {
         return NewStateTextView.getText().toString();
     }
 
-    // Переходит на главный экран
-    private void goNext(String profileId) {
+    // Переходит на экран загрузки
+    private void goNext(String profileId, String login, String password) {
 
-        UserStaticInfo.profileId = profileId;
-        // Сохраняем данные авторизации
+        // Сохраняет данные пользователя
         Transform.SaveUser(
                 getSharedPreferences(
                         Transform.APP_PREFERENCES,
                         Context.MODE_PRIVATE
                 ),
-                LoginTextView.getText().toString(),
-                PasswordTextView.getText().toString()
+                login,
+                password
         );
 
+        UserStaticInfo.profileId = profileId;
+
+        // Переходит на экран загрузки
         Intent intent = new Intent(
                 SignActivity.this,
-                MainActivity.class
+                LoadedUserDataActivity.class
         );
 
         startActivity(intent);
+
+        // Закрывает окно авторизации
         finish();
     }
 
@@ -384,5 +388,6 @@ public class SignActivity extends AppCompatActivity {
 
         LoginTextView.setText(login);
         PasswordTextView.setText(password);
+        SignIn(LoginTextView);
     }
 }
