@@ -83,11 +83,15 @@ public class SignActivity extends AppCompatActivity {
         tabSpec.setContent(R.id.tabSignUp);
         tabHost.addTab(tabSpec);
     }
+    // Вызывается кнопкой входа
+    public void SignIn(View view) {
+        SignIn();
+    }
 
     // Выполняет вход в приложение
-    public void SignIn(View view) {
-
-        String login = Transform.getLogin(
+    public void SignIn() {
+    // Выполняет вход в приложение
+    String login = Transform.getLogin(
                 LoginTextView.getText().toString()
         );
 

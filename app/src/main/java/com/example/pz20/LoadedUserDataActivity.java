@@ -1,15 +1,15 @@
 package com.example.pz20;
 
+import android.media.MediaPlayer;
 import android.os.Bundle;
-import android.view.animation.Animation;
-import android.view.animation.AnimationUtils;
-import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 public class LoadedUserDataActivity extends AppCompatActivity {
 
-    // Запускает экран загрузки
+    private MediaPlayer mPlayer;
+
+    // Создаёт экран и запускает звук
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -18,16 +18,51 @@ public class LoadedUserDataActivity extends AppCompatActivity {
         Init();
     }
 
-    // Запускает анимацию изображения
+    // Настраивает и запускает аудио
     private void Init() {
 
-        Animation animation = AnimationUtils.loadAnimation(
-                this,
-                R.anim.logo_rotate_animation
-        );
+        mPlayer = MediaPlayer.create(this, R.raw.noise);
 
-        ImageView image = findViewById(R.id.imageForLoaded);
+        if (mPlayer != null) {
+            // Устанавливает громкость
+            mPlayer.setVolume(0.2f, 0.2f);
 
-        image.startAnimation(animation);
+            // Включает повторение
+            mPlayer.setLooping(true);
+
+            // Запускает звук
+            mPlayer.start();
+        }
+    }
+
+    // Возобновляет воспроизведение
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (mPlayer != null && !mPlayer.isPlaying()) {
+            mPlayer.start();
+        }
+    }
+
+    // Приостанавливает звук
+    @Override
+    protected void onPause() {
+        super.onPause();
+
+        if (mPlayer != null && mPlayer.isPlaying()) {
+            mPlayer.pause();
+        }
+    }
+
+    // Освобождает ресурсы проигрывателя
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        if (mPlayer != null) {
+            mPlayer.release();
+            mPlayer = null;
+        }
     }
 }
