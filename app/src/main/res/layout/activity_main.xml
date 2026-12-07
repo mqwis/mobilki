@@ -38,7 +38,6 @@
                 android:background="@android:color/white"
                 android:visibility="gone">
 
-                <!-- Кнопка назад -->
                 <Button
                     android:layout_width="50dp"
                     android:layout_height="50dp"
@@ -48,7 +47,6 @@
                     android:onClick="BackToList"
                     android:text="" />
 
-                <!-- Кнопка редактирования -->
                 <Button
                     android:layout_width="50dp"
                     android:layout_height="50dp"
@@ -65,7 +63,6 @@
                     android:layout_marginTop="120dp"
                     android:orientation="vertical"
                     android:padding="16dp">
-
 
                     <TextView
                         android:id="@+id/NameTextView"
@@ -84,6 +81,13 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         style="@style/BaseContainer" />
+
+                    <Button
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:text="Открыть чат"
+                        android:onClick="OpenChat" />
 
                 </LinearLayout>
 
