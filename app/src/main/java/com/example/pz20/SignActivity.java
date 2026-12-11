@@ -392,6 +392,5 @@ public class SignActivity extends AppCompatActivity {
 
         LoginTextView.setText(login);
         PasswordTextView.setText(password);
-        SignIn(LoginTextView);
     }
 }
